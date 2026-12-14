@@ -6,33 +6,37 @@ title: SSH keys
 
 # SSH keys
 
-An SSH key lets you log in to the OpenHPC cluster without typing your password each time. It also works for `rsync` and `scp`. The key is a pair of files. The cluster keeps the public key, and your computer keeps the private key. SSH logs you in when the two match.
+SSH (Secure Shell) is the tool you use to connect to a remote machine like OpenHPC from your terminal. An SSH key lets you log in to the OpenHPC cluster without typing your password every time. It also works when you copy files back and forth with `rsync` or `scp` (command-line tools for transferring files between computers).
 
-Never share the private key and never copy it to the cluster. Set a passphrase when asked, so that a stolen file cannot be used.
+An SSH key is a pair of files that work like a padlock and a key. You put the public key on the cluster, and you keep the private key on your own computer. When the two match, SSH logs you in.
+
+Never share your private key and never copy it to the cluster. When you create the key, set a passphrase (a short phrase that locks the key file) so that nobody can use it even if they get hold of the file.
+
+Connect to the [Binghamton VPN](compute.md) before you run any of the commands below that talk to OpenHPC.
 
 ## Create a key pair
 
-On your computer, run:
+Open your terminal on your computer and run:
 
 ```bash
 ssh-keygen -t ed25519
 ```
 
-Press Enter to accept the default location. This makes two files in `~/.ssh`. `id_ed25519` is the private key. `id_ed25519.pub` is the public key.
+Here `-t ed25519` picks a modern, compact key format. Press Enter to accept the default location. This creates two files in `~/.ssh` (`~` is your home folder): `id_ed25519` is your private key, and `id_ed25519.pub` is your public key.
 
-On Windows, run the same command in PowerShell. The files are in `C:\Users\<you>\.ssh`.
+If you are on Windows, run the same command in PowerShell. Your files will be saved in `C:\Users\<you>\.ssh`.
 
 ## Copy the public key to the cluster
 
-On macOS and Linux, run this and type your Binghamton password when asked:
+On macOS and Linux, run the command below and type your Binghamton password when asked:
 
 ```bash
 ssh-copy-id <your_username>@openhpc.binghamton.edu
 ```
 
-This appends the public key to `~/.ssh/authorized_keys` on the cluster.
+This adds your public key to `~/.ssh/authorized_keys` on the cluster, which is the file that lists the keys allowed to log in to your account.
 
-If `ssh-copy-id` is not available (Windows), log in with your password and run the following on the cluster. Replace the text in quotes with the content of `id_ed25519.pub`:
+If `ssh-copy-id` is not available on your computer (for example, on Windows), log in with your password and run these commands on the cluster. Replace the text in quotes with the contents of your `id_ed25519.pub` file:
 
 ```bash
 mkdir -p ~/.ssh && chmod 700 ~/.ssh
@@ -40,9 +44,11 @@ echo "<content of id_ed25519.pub>" >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
 
+The `chmod` commands set file permissions so SSH trusts these files: `700` means only you can open the `~/.ssh` folder, and `600` means only you can read or edit `authorized_keys`.
+
 ## Add a shortcut
 
-On your computer, add this to `~/.ssh/config` (create the file if it does not exist):
+Typing the full address every time gets old fast. On your computer, add these lines to `~/.ssh/config` (create the file if you do not have one yet):
 
 ```
 Host openhpc
@@ -51,21 +57,23 @@ Host openhpc
     IdentityFile ~/.ssh/id_ed25519
 ```
 
-Now `ssh openhpc` logs you in. It asks for the key passphrase, not the Binghamton password.
+Now you can just run `ssh openhpc` to log in. It will ask for your key passphrase instead of your Binghamton password.
 
 ## If it still asks for the password
 
-Run `ssh -v openhpc` and look for lines that mention `id_ed25519`. The usual cause is file permissions on the cluster. `~/.ssh` must be `700`, `authorized_keys` must be `600`, and your home folder must not be writable by others.
+Run `ssh -v openhpc` (`-v` turns on verbose mode, which prints each step as SSH connects) and look for lines that mention `id_ed25519`. Usually this happens because of file permissions on the cluster. Check that `~/.ssh` is set to `700`, `authorized_keys` is set to `600`, and your home folder is not writable by other users.
 
 ## Use GitHub from the cluster
 
-You can reuse the key on your computer for `git` on the cluster, so that no private key is stored there. Add the public key to your GitHub account first ([how](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)). Then load the key into the SSH agent on your computer. On a Mac:
+You can also reuse the key on your computer for `git` on the cluster, so you never have to keep a private key on OpenHPC. First, add your public key to your GitHub account ([see how here](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)).
+
+Next, load your key into the SSH agent on your computer. The SSH agent is a small background program that keeps your unlocked key in memory so you do not have to keep typing your passphrase. On a Mac, run:
 
 ```bash
 ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 ```
 
-On Linux, run `ssh-add ~/.ssh/id_ed25519`. Then add these lines to the `Host openhpc` block in `~/.ssh/config`. On Linux, leave out `UseKeychain`.
+On Linux, run `ssh-add ~/.ssh/id_ed25519`. Then add these lines to your `Host openhpc` block in `~/.ssh/config` (on Linux, leave out the `UseKeychain` line):
 
 ```
     ForwardAgent yes
@@ -73,6 +81,6 @@ On Linux, run `ssh-add ~/.ssh/id_ed25519`. Then add these lines to the `Host ope
     UseKeychain yes
 ```
 
-Forward the agent only to `openhpc`, not to `Host *`. While you are logged in, anyone with root access on the cluster can use your key.
+`ForwardAgent yes` turns on agent forwarding, which lets the cluster ask your computer's SSH agent to sign in to GitHub for you without copying the private key over. Only turn this on for `openhpc`, not for `Host *` (a wildcard that matches every server you connect to). Keep in mind that while you are logged in, anyone with root access (full administrator privileges) on the cluster can use your forwarded key.
 
-To check, log in and run `ssh -T git@github.com`. It greets you by your GitHub name.
+To test that everything works, log in to OpenHPC and run `ssh -T git@github.com`. GitHub should greet you by your username.
