@@ -6,16 +6,27 @@ title: Applied Soft Computing
 
 # Applied Soft Computing
 
-SSIE 541/441, Spring 2027. Tuesdays and Thursdays, 1:30 PM to 3:00 PM, G22 Engineering Building. Instructor: [Sadamori Kojaku](https://skojaku.github.io/).
+Welcome! This is the course webstie for SSIE 541/441, Spring 2027. Instructor: [Sadamori Kojaku](https://skojaku.github.io/).
 
-In this course, your team builds an app on a small LLM (large language model). The first nine weeks focus on practice: running a model, writing prompts and skills, fine-tuning the model (training it further on your own examples), and making it smaller. By Week 9 your team has a working app, even if you skip the theory. The last six weeks go deeper into how models are trained and what happens inside them.
+In this course, your will learn soft-compuing techniques by building an app running a small large languagge model (LLM). The course is organized as follows: 
 
-Each piece of theory is tied to a change in your app. Quantization (storing weights with fewer bits) makes the model fit on your machine; the KV cache (reusing past calculations inside the model) cuts the wait for each answer. The course connects to soft computing through three topics: evolutionary computation (used to evolve prompts), neural networks, and reinforcement learning.
+1. We'll focus on practice first. You'll learn how to run a model, write prompts and context, fine-tune the model, and make it smaller. 
+2. We will then go deeper into the mechanics of how models are trained and what happens inside them. 
+3. You'll present your work-in-progress app during the course and exchange ideas and lessons learned in class.
+
+
+## Requirements
+
+This course is designed for students who have: 
+
+1. A basic understanding of programming such as Python, TypeScript, or Javascript. 
+2. A basic understanding of machine learning concepts, such as gradient descent, supervised learning, and neural networks
+3. familiarity with git and github (optional but recommended)
 
 ## Pages
 
 * [Schedule](schedule.md) - Topics and milestones, week by week.
-* [How the class runs](format.md) - Lectures, work sessions, and lecture notes.
+* [How the class runs](format.md) - Lectures, work sessions, and lecture notes
 * [Grading](grading.md) - Quizzes, milestones, final project, and peer evaluation.
 * [Project](project.md) - Teams, choosing a task, template repository, and submission.
 * [Models and compute](compute.md) - LFM3-1.7B, the HPC cluster, and API keys.
