@@ -1,0 +1,41 @@
+name: deploy-site
+# Builds site/ with foliate and publishes it with GitHub Pages at
+# https://skojaku.github.io/applied-soft-comp/ (no access control).
+# Pages source must be "GitHub Actions" (Settings > Pages). The old Quarto
+# site stays in the gh-pages branch, which Pages no longer serves.
+on:
+  push:
+    branches: [master]
+    paths: ["site/**", "tools/rebase_site_urls.py", ".github/workflows/deploy-site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build
+        working-directory: site
+        # Same pinned foliate as the lab wiki (skojaku/lab, deploy-wiki.yml).
+        run: uvx --from "git+https://github.com/skojaku/foliate@b403fe74c15d8c18438f7e05dbb2ef2735376edb" foliate build --force
+      - name: Prefix links with /applied-soft-comp
+        run: python3 tools/rebase_site_urls.py site/.foliate/build /applied-soft-comp
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/.foliate/build
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

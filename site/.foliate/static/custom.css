@@ -1,0 +1,160 @@
+/* Course site: same look as the lab wiki (lab/wiki/.foliate/static/custom.css).
+   One link colour, underline only on hover, no bold except where the text
+   itself is bold, no rules or boxes. Loaded after foliate's main.css. */
+
+:root {
+  --color-secondary: #9a5a2d;   /* h2 and hover: brown instead of purple */
+  --color-accent: #9a5a2d;
+  --lab-link: #1d4ed8;
+  --lab-text: #111827;
+  --lab-muted: #6b7280;
+  --lab-line: #e5e7eb;
+}
+
+/* The sidebar replaces the top nav; the note's own "# heading" is the title. */
+body.has-sidebar nav.top-nav,
+header h1 {
+  display: none;
+}
+
+/* Headings: regular weight; size and colour carry the hierarchy.
+   h3 and h4 are semibold: at regular weight they read like body text. */
+h1, h2, h3, h4, h5, h6,
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6 {
+  font-weight: 400;
+}
+
+.content h3,
+.content h4 {
+  font-weight: 600;
+}
+
+.content h1 {
+  color: var(--lab-text);
+}
+
+/* Links: one colour, underline on hover only. */
+.content a:not(.header-anchor),
+.content a.wikilink,
+.content a[href^="http"]:not(.wikilink):not(.header-anchor),
+.content a[href^="https"]:not(.wikilink):not(.header-anchor) {
+  color: var(--lab-link);
+  text-decoration: none;
+}
+
+.content a:not(.header-anchor):hover,
+.content a.wikilink:hover,
+.content a[href^="http"]:not(.wikilink):not(.header-anchor):hover,
+.content a[href^="https"]:not(.wikilink):not(.header-anchor):hover {
+  color: var(--lab-link);
+  text-decoration: underline;
+}
+
+/* A link to a page that is not in the site is plain text. */
+.wikilink-private {
+  color: inherit;
+}
+
+/* "Edit this page": quiet until hovered. */
+.page-edit a[href^="http"]:not(.wikilink) {
+  color: var(--lab-muted);
+  text-decoration: none;
+}
+
+.page-edit a[href^="http"]:not(.wikilink):hover {
+  color: var(--lab-link);
+  text-decoration: underline;
+}
+
+/* Tables: hairlines between rows only; no boxes, no shaded header. */
+.content table {
+  border: 0;
+}
+
+.content table th,
+.content table td {
+  border: 0;
+  border-bottom: 1px solid var(--lab-line);
+  background: transparent;
+}
+
+.content table th {
+  font-weight: 400;
+  color: var(--lab-muted);
+}
+
+/* Sidebar: grey pages, folder names and the current page in the text colour;
+   no line, box or bold. */
+.site-sidebar {
+  border-right: 0;
+}
+
+.site-sidebar a {
+  color: var(--lab-muted);
+}
+
+.site-sidebar a:hover {
+  background: none;
+  color: var(--lab-link);
+  text-decoration: none;
+}
+
+.site-sidebar a[aria-current],
+.site-sidebar .sidebar-folder-title,
+.site-sidebar .sidebar-folder-title a {
+  background: none;
+  color: var(--lab-text);
+  font-weight: 400;
+}
+
+.site-sidebar .sidebar-folder-title a:hover {
+  color: var(--lab-link);
+}
+
+/* Inline code: grey background. Code blocks (pre) keep their own style. */
+.content :not(pre) > code {
+  background: rgba(128, 128, 128, 0.15);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/* The sidebar already lists every page. */
+.recent-pages {
+  display: none;
+}
+
+/* Search at the top of the sidebar: shaped like an input so it is easy to find. */
+.site-sidebar .sidebar-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 1.25rem;
+  padding: 0.45rem 0.6rem;
+  background: #f3f4f6;
+  border-radius: 6px;
+  color: var(--lab-muted);
+}
+
+.site-sidebar .sidebar-search:hover {
+  background: var(--lab-line);
+  color: var(--lab-text);
+}
+
+.site-sidebar .sidebar-search kbd {
+  margin: 0;
+  padding: 0 0.35rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--lab-muted);
+  font-size: 0.75rem;
+  opacity: 1;
+}
+
+/* No footer (stale copyright line and a rule). */
+footer,
+.footer-separator {
+  display: none;
+}
