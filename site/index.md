@@ -20,7 +20,7 @@ The course connects to soft computing through three topics: evolutionary computa
 | [How the class runs](format.md) | Lectures, work sessions, lecture notes |
 | [Grading](grading.md) | Quizzes, milestones, final project, peer evaluation |
 | [Project](project.md) | Teams, choosing a task, template repository, submission |
-| [Models and compute](compute.md) | The LFM2 models, the HPC cluster, API keys |
+| [Models and compute](compute.md) | LFM3-1.7B, the HPC cluster, API keys |
 | [Study support](study.md) | Practice problems with AI, advanced questions |
 | [Policies](policies.md) | Attendance, laptops, generative AI, accommodations |
 

@@ -14,7 +14,7 @@ Tuesday is the lecture. Thursday is the work session. Most work sessions open wi
 | 2 | Jan 26, 28 | Prompt design. When too many instructions hurt | Review of Week 1 (10 min). Brainstorm ideas and find teammates | |
 | 3 | Feb 2, 4 | Context engineering, skills, guardrails | Confirm your team. Submit a one-page project proposal | |
 | 4 | Feb 9, 11 | Prompt optimization with evolutionary computation | Evolve a skill, with your evaluation set as the fitness | MS1 |
-| 5 | Feb 16, 18 | Supervised fine-tuning (SFT), LoRA and PEFT. Slurm basics | Train a small LoRA on a 350M model | |
+| 5 | Feb 16, 18 | Supervised fine-tuning (SFT), LoRA and PEFT. Slurm basics | Train a small LoRA on LFM3-1.7B | |
 | 6 | Feb 23, 25 | Making training data. Distillation as data generation | Fine-tune on your own task | |
 | 7 | Mar 2, 4 | Quantization | Compare v1 and v2 on your evaluation set | MS2 |
 | | Mar 6 to 14 | Spring break | | |

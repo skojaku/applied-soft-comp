@@ -10,11 +10,10 @@ title: Models and compute
 
 | Use | Model | Why |
 |---|---|---|
-| Exercises and fine-tuning practice | LFM2-350M | Fast to run, so a mistake costs little |
-| Final product | LFM2-1.2B | Strong enough for a real app |
+| Exercises, fine-tuning and the final product | LFM3-1.7B | Small enough to fine-tune on one GPU, strong enough for a real app |
 | Lecture on Transformer internals | SmolLM2-135M | Standard Llama-style design, good for explaining the KV cache |
 
-LFM2-350M and LFM2-1.2B are in the same family. A pipeline you build on the 350M model runs on the 1.2B model without changes. LFM2 mixes convolution layers with attention layers, so the lecture on Transformer internals uses SmolLM2 instead.
+The exercises and the final product use the same model, so the pipeline you build in the exercises is the one your app uses. LFM3 mixes three kinds of layers: short convolutions, attention over a local window of 256 tokens, and attention over the whole text. So the lecture on Transformer internals uses SmolLM2, a standard Transformer, instead.
 
 ## HPC cluster
 

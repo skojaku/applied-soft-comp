@@ -6,7 +6,7 @@ title: Project
 
 # Project
 
-Your team builds an app on LFM2-1.2B, a small language model, and improves it step by step. Each version is compared with the one before on your own evaluation set. An evaluation set is a fixed list of inputs and the answers you expect, so you can score each version the same way.
+Your team builds an app on LFM3-1.7B, a small language model, and improves it step by step. Each version is compared with the one before on your own evaluation set. An evaluation set is a fixed list of inputs and the answers you expect, so you can score each version the same way.
 
 ## Teams
 
@@ -16,7 +16,7 @@ The Week 2 work session has time to brainstorm ideas and find teammates. In Week
 
 ## Choosing a task
 
-Pick a narrow task. Liquid AI, which makes LFM2, recommends fine-tuning it for narrow uses. It does not recommend LFM2 for tasks that need a lot of world knowledge, or for programming. Images and audio are not required.
+Pick a narrow task. Liquid AI, which makes LFM3, builds it to be fine-tuned for specialized uses. It notes that larger models still do better on tasks that need a lot of knowledge and on agentic coding. Images and audio are not required.
 
 ## Versions and milestones
 
