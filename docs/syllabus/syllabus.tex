@@ -63,14 +63,23 @@ morekeywords={__global__, __device__},  % CUDA specific keywords
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{tabularx}
+\usepackage{booktabs}
+% \needspace{len}: start a new page unless len of space is left (as in needspace.sty).
+\makeatletter
+\newcommand{\needspace}[1]{\begingroup\setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@\penalty -100\vskip\z@\@plus -\dimen@
+  \vskip\dimen@\penalty 9999\vskip -\dimen@\vskip\z@skip\endgroup}
+\makeatother
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
 \begin{document}
 \begin{center}
 {\Large \textsc{Applied Soft Computing}}
 \end{center}
 \begin{center}
-Spring 2026
+SSIE 541/441, Spring 2027
 \end{center}
-%\date{September 26, 2014}
 
 \begin{center}
 \rule{6in}{0.4pt}
@@ -95,30 +104,28 @@ Spring 2026
 
 \vskip.15in
 \noindent\textbf{Course Materials:}
-All materials are available on the course GitHub repository at \url{https://github.com/skojaku/applied-soft-comp}. Slides will not be provided prior to the lecture (we don't want to give you a spoiler). Lecture notes are available at \url{https://skojaku.github.io/applied-soft-comp}.
+All materials are on the course website and the course GitHub repository. There are no slides. Each lecture comes with a PDF lecture note of at most three pages, and each lecture is recorded.
 
 \vskip.15in
-\noindent\textbf{Office Hours:} Mondays 3:00 PM-5:00 PM and Wednesdays 3:00 PM-5:00 PM or by appointment (in person and online). For TA office hours, Monday 10:30 AM-1:00 PM and Wednesday 11:00 AM-1:30 PM, for Ramin Naderi Beni.
-
+\noindent\textbf{Office Hours:} Mondays 3:00 PM-5:00 PM and Wednesdays 3:00 PM-5:00 PM or by appointment (in person and online). TA office hours will be announced.
 
 \vskip.15in
-\noindent\textbf{Main References:} %\footnotemark
-Below is a curated list of essential books that will be referenced during the course.
+\noindent\textbf{Main References:}
+The following references are used in the course.
 \begin{itemize}
-\item James, G., Witten, D., Hastie, T., \& Tibshirani, R. {\textit{An Introduction to Statistical Learning}}. Available at \url{https://www.statlearning.com/}
-\item Raschka, S., Liu, Y., \& Mirjalili, V. {\textit{Machine Learning with PyTorch and Scikit-Learn}}. Packt Publishing, 2022. Available at BU libraries.
-\item Bishop, C. M. {\textit{Pattern Recognition and Machine Learning}}. Springer, 2006. Available at BU libraries.
-\item Martin, R. C. {\textit{Clean Code: A Handbook of Agile Software Craftsmanship}}. Prentice Hall, 2008.
+\item Jurafsky, D., \& Martin, J. H. {\textit{Speech and Language Processing}} (3rd ed. draft). Available at \url{https://web.stanford.edu/~jurafsky/slp3/}
+\item Raschka, S. {\textit{Build a Large Language Model (From Scratch)}}. Manning, 2024.
+\item Eiben, A. E., \& Smith, J. E. {\textit{Introduction to Evolutionary Computing}} (2nd ed.). Springer, 2015.
+\item Sutton, R. S., \& Barto, A. G. {\textit{Reinforcement Learning: An Introduction}} (2nd ed.). MIT Press, 2018. Available at \url{http://incompleteideas.net/book/the-book-2nd.html}
+\item Liquid AI. {\textit{LFM2 Technical Report}}. 2025.
 \end{itemize}
-
-
-% \footnotetext{Downloadable ebook versions are available on AeLP.}
 
 \vskip.15in
 \noindent\textbf{Objectives:}
-This course introduces you to the emerging field of computational intelligence, a distinct approach to machine intelligence that diverges from traditional AI. The course encompasses artificial neural networks, evolutionary computing, and probabilistic reasoning.
-The soft computing approach offers numerous potential applications to nearly any field. The purpose of this course is to introduce the basic concepts briefly, and then to move quickly on to application techniques. We will not assume prior knowledge of the theory, but we will move quickly, so those new to the subject matter will need to study extra hard. Though this is a difficult subject to teach as a 500-level course, and even more so as a 400-level one, I will make every effort to structure the course in a way appropriate to those levels. Each student will be required to develop one significant application as a project during the semester.
-
+This course introduces you to computational intelligence, an approach to machine intelligence that differs from traditional AI. In this offering, we study it through large language models (LLMs). Each team builds an app on a small LLM during the semester.
+The first nine weeks are practice: running a model, prompts, skills and guardrails, and small-scale fine-tuning. By Week 9, every team has a minimum working product, even without the theory.
+The last six weeks go deeper: how models are trained and what happens inside them. Each piece of theory is tied to an improvement of the product. Quantization makes the model fit on a machine. The KV cache reduces latency.
+The course connects to soft computing through evolutionary computation (prompt optimization), neural networks, and reinforcement learning.
 
 \vskip.15in
 \noindent\textbf{Expected Student Learning Outcomes:}
@@ -132,77 +139,103 @@ In practical terms, students will ideally come to the class with the following k
 1.	Basic competence in applied mathematics, which we will define here as calculus at least through partial derivatives and basic familiarity with concepts of optimization as well as discrete mathematics.
 2.	Enough computer competence and programming skill to implement their projects on the computer in some form.
 
+\vskip.15in
+\noindent\textbf{Course Format:}
+We meet twice a week for 90 minutes. Tuesday is a lecture. Thursday is a work session.
+The lecture is written by hand under a document camera and recorded. There are no slides. Each lecture covers one core idea.
+The work session opens with a 10-minute paper quiz on Tuesday's lecture, followed by 60 to 80 minutes of project work. In milestone weeks, the last 20 minutes are live demos.
 
+Each lecture note has the same four parts: the core idea (about 1 page); a worked example in the same form as the quiz calculation (about 1 page); what to check when you give the task to an AI agent (about half a page); and short questions, further links, and a QR code to advanced questions.
 
 \vspace*{.15in}
 \noindent \textbf{Course Outline:}
-\begin{center}
-\begin{minipage}{5in}
-\begin{flushleft}
-M1: The Data Scientist's Toolkit \dotfill ~ 01/20 (Week 1) \\
-M1: The Data Scientist's Toolkit (cont) \dotfill ~ 01/27 (Week 2) \\
-M2: Visualizing Complexity \dotfill ~ 02/03 (Week 3) \\
-M2: Visualizing Complexity (cont) \dotfill ~ 02/10 (Week 4) \\
-M3: Agentic Coding \dotfill ~ 02/17 (Week 5) \\
-M3: Agentic Coding (cont) \dotfill ~ 02/24 (Week 6) \\
-M4: Deep Learning for Text \dotfill ~ 03/03 (Week 7) \\
-M4: Deep Learning for Text (cont) \dotfill ~ 03/10 (Week 8) \\
-M4: Deep Learning for Text (cont) \dotfill ~ 03/17 (Week 9) \\
-M5: Deep Learning for Images \dotfill ~ 03/24 (Week 10) \\
-(No Class - Spring Break) \dotfill ~ 03/28 - 04/06 \\
-M5: Deep Learning for Images (cont) \dotfill ~ 04/07 (Week 11) \\
-M6: Deep Learning for Graphs \dotfill ~ 04/14 (Week 12) \\
-M6: Deep Learning for Graphs (cont) \dotfill ~ 04/21 (Week 13) \\
-M7: Representations \& Structuralism \dotfill ~ 04/28 (Week 14) \\
-M7: Representations \& Structuralism (cont) \dotfill ~ 05/05 (Week 15) \\
-Final Exam Week \dotfill ~ 05/08 - 05/14 \\
-\end{flushleft}
-\end{minipage}
-\end{center}
+Week 1 is not graded. MS: milestone.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}l l L L l@{}}
+\toprule
+Wk & Dates & Lecture (Tue) & Work session (Thu) & MS \\
+\midrule
+1 & 01/19, 01/21 & Overview. Running an LLM & Environment setup (recorded) & \\
+2 & 01/26, 01/28 & Prompt design. When too many instructions hurt & Review of Week 1 (10 min). Brainstorm ideas, find teammates & \\
+3 & 02/02, 02/04 & Context engineering, skills, guardrails & Confirm teams. One-page project proposal & \\
+4 & 02/09, 02/11 & Prompt optimization with evolutionary computation & Evolve a skill, with the evaluation set as the fitness & MS1 \\
+5 & 02/16, 02/18 & Supervised fine-tuning (SFT), LoRA and PEFT. Slurm basics & Train a small LoRA on a 350M model & \\
+6 & 02/23, 02/25 & Making training data. Distillation as data generation & Fine-tune on your own task & \\
+7 & 03/02, 03/04 & Quantization & Compare v1 and v2 on the evaluation set & MS2 \\
+ & 03/06 -- 03/14 & \multicolumn{3}{l}{No class (Spring Break)} \\
+8 & 03/16, 03/18 & KV cache and inference speed & Deploy the quantized model. Measure memory and latency & \\
+9 & 03/23, 03/25 & Midterm presentations & Polish and demo & MS3 \\
+10 & 03/30, 04/01 & Embeddings, vector search, CLIP & Add retrieval (RAG) & \\
+11 & 04/06, 04/08 & Inside the Transformer, with SmolLM2-135M & Evaluate the RAG & \\
+12 & 04/13, 04/15 & Reinforcement learning and reward design & Optional: GRPO with verifiable rewards & MS4 \\
+13 & 04/20 & A map of training methods, and how to choose & No class on 04/22 (Passover) & \\
+14 & 04/27, 04/29 & Course review & Polish & \\
+15 & 05/04 & Final presentations (10 min per team) & & Final \\
+\bottomrule
+\end{tabularx}
+\endgroup
 
 \vspace*{.15in}
+% Keep the heading and the table on the same page.
+\needspace{12\baselineskip}
 \noindent\textbf{Grading Policy:}
+60\% of the grade does not depend on the final product.
+
+\vspace{.5em}
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\noindent\begin{tabularx}{\textwidth}{@{}l l l L@{}}
+\toprule
+Component & Weight & Done as & How \\
+\midrule
+Paper quizzes & 30\% & Individual & First 10 minutes of the work session. The two lowest scores are dropped \\
+Milestones & 30\% & Team & Live demo in the last 20 minutes of the work session. Pass or fail \\
+Final product and report & 40\% & Team & The product counts more. Report of at most 4 pages, not counting references \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
 \begin{itemize}
-\item \textit{In-class (20\%)}: Attendance (5\%), In-class quiz (5\%), Sprint project (10\%).
-\item \textit{Assignment (20\%)}: Module quiz (10\%), LLM quiz challenge (10\%).
-\item \textit{Project (30\%)}: Project proposal (10\%), Project paper (10\%), Presentation (10\%).
-\item \textit{Final Exam (30\%)}.
 \item \textit{Credits}: 3 credits.
 \item \textit{Grading}: Normal grading; A through F.
 \end{itemize}
 
 \vskip.15in
-\noindent\textbf{Course structure:}
-``Don't think! Feeeeeel'' is a famous quote by Bruce Lee in the movie \textit{Enter the Dragon}, and this is the guiding philosophy of this course.
-The primary goal of this course is to \textbf{feel} the concepts and tools through pen-and-paper exercises and hands-on coding.
-The course will first cover practical skills, followed by their theoretical foundations.
-The course activities include:
-\begin{itemize}
-\item Weekly quiz on Brightspace about the lecture topics in the previous week to review and test your understanding of the concepts and tools.
-\item Coding assignments on Github Classroom for practicing and equipping you with the skills to analyze data.
-\item 90-minute ``Mini'' in-class project: Form a team of 2 to 4 people. A task will be given and you must solve the task and document the work. Randomly-chosen teams will present their work. Submit the work to GitHub with a specified format.
-\item Short lectures to cover the theoretical aspects.
-\end{itemize}
+\noindent\textbf{Quizzes:}
+Each quiz is on paper and covers the lecture just before it. There is no multiple choice. Each quiz has one calculation question (for example, the number of LoRA parameters, the size of a model after quantization, or the memory a KV cache needs) and one short written question scored 0, 1 or 2. The TA grades against a model answer, which includes an example of a 1-point and a 2-point answer.
 
 \vskip.15in
-\noindent\textbf{Module Quiz:}
-You will be given quiz questions on each module. Questions are personalized based on your level of understanding. The format is free-write, and you must complete each quiz by the specific due date for that module.
+\noindent\textbf{Milestones:}
+Milestones are in Weeks 4, 7, 9 and 12. MS1: a prompt-only app (v1) and an evaluation set. MS2: a fine-tuned model (v2) and a table comparing v1 and v2. MS3: a minimum working product. MS4: the app with retrieval added (v4). The TA checks each demo against the checklist in \texttt{MILESTONES.md} of the team repository, for example: the app starts, the evaluation set exists, and the comparison table against the baseline exists.
 
 \vskip.15in
-\noindent\textbf{LLM Quiz Challenge:}
-We switch roles: you become the instructor and an AI tutor becomes the student. You compose quiz questions for the AI tutor and you'll win (pass) when your quiz questions stump the tutor. All questions must be approved by the instructor.
+\noindent\textbf{Teams:}
+The project is done in teams. Quizzes and hands-on exercises are individual. There are at most 8 teams. Team size is the number of students divided by 8, rounded up, with at least 3 per team. The Week 2 work session has time to brainstorm ideas and find teammates. Students confirm their teams in Week 3.
 
 \vskip.15in
-\noindent\textbf{Final Exam:}
-The final exam will be a take-home, open-book format on Brightspace. The exam includes 60 questions in multiple choice and short text formats. You will have 60 minutes to complete the exam once you begin.
+\noindent\textbf{Peer Evaluation:}
+After the final presentations, each student rates each teammate's contribution from 1 to 5. Only a student with extremely low ratings gets an individual adjustment.
+
+\vskip.15in
+\noindent\textbf{Online Students:}
+Online students take each quiz as an assignment with the same questions. For each milestone, they submit an unedited screen recording with narration, at most 2 minutes long. Online students form teams separate from residential students.
 
 \vskip.15in
 \noindent\textbf{Project:}
-\textit{Proposal:} No page limit. You may form a team. Describe your idea and plan, and provide literature review explaining why we should care about your project.
+Each team builds an app on LFM2-1.2B. Exercises and fine-tuning practice use LFM2-350M, from the same model family, so a pipeline built on the 350M model runs on the 1.2B model. Pick a narrow task: Liquid AI recommends fine-tuning LFM2 for narrow uses, and not for knowledge-intensive tasks or programming. Images and audio are not required.
+Heavy computation runs on the university's OpenHPC cluster (NVIDIA Tesla T4) through Slurm. The T4 does not support bf16 or FlashAttention 2, so fine-tuning uses LoRA or QLoRA, and reinforcement learning is optional.
+Each team creates its repository from the course template on GitHub and submits each milestone by pushing a tag (\texttt{ms1} to \texttt{ms4}). You may deploy the app anywhere (browser, your own computer, Google Colab, or marimo). We support one path. Other paths are allowed if they work, without support.
 
-\textit{Paper:} Include Introduction, Methods, and Results sections. We focus on the process, not the results.
+\vskip.15in
+\noindent\textbf{API Keys:}
+Each student gets a personal API key for an OpenAI-compatible endpoint, for studying and for the project. Each key has a usage limit. Never commit your key: keep it in \texttt{.env}, which the template's \texttt{.gitignore} excludes.
 
-\textit{Presentation:} 12 minutes presentation and 3 minutes Q\&A. You will present your project to the class. 
+\vskip.15in
+\noindent\textbf{Study Support:}
+An AI skill writes practice problems and explanations from the lecture notes, in three modes: math, Python, and intuitive explanation. In work sessions, you ask it for problems on the week's note, solve them on paper, and submit one problem you judge wrong or ambiguous, with your reason (pass or fail). Good problems may appear in the next quiz. The QR code at the end of each note opens advanced questions on the course website.
 
 \vskip.15in
 \noindent\textbf{Communications:}
@@ -213,16 +246,20 @@ Announcements will be sent via Brightspace and Discord. Many course-related info
 \noindent\textbf{Office Hours:}
 \begin{itemize}
     \item \textbf{Sadamori Kojaku:} 3:00 PM-5:00 PM Mondays and Wednesdays at J19 Engineering Building (in person) or Zoom (\url{https://binghamton.zoom.us/my/skojaku.zoom}).
-    \item \textbf{Ramin Naderi Beni:} 10:30 AM-1:00 PM Mondays and 11:00 AM-1:30 PM Wednesdays at J19 Engineering Building (in person).
+    \item \textbf{TA:} To be announced.
 \end{itemize}
 
 \noindent\textbf{Important Dates:}
 \begin{center} \begin{minipage}{3.8in}
 \begin{flushleft}
-Project Proposal \#1      \dotfill ~03/09 \\
-Project Final Paper \#2      \dotfill ~05/09 \\
-Project Presentation \#3      \dotfill ~05/06 \\
-Final Exam       \dotfill ~05/12-05/15 \\
+Teams and Project Proposal      \dotfill ~02/04 \\
+Milestone 1      \dotfill ~02/11 \\
+Milestone 2      \dotfill ~03/04 \\
+Midterm Presentations      \dotfill ~03/23 \\
+Milestone 3      \dotfill ~03/25 \\
+Milestone 4      \dotfill ~04/15 \\
+Final Presentations      \dotfill ~05/04 \\
+Final Report and Peer Evaluation      \dotfill ~05/10 \\
 \end{flushleft}
 \end{minipage}
 \end{center}
@@ -232,7 +269,7 @@ Final Exam       \dotfill ~05/12-05/15 \\
 
 \begin{itemize}
     \item \textbf{Attendance}: Please inform us if you cannot attend class at least one day in advance by submitting the form at \url{https://forms.gle/74atpKqHMoMajALf6}. If you fail to notify us in advance, in principle, we do not accept the excuse. Acceptable excuses for missing class include illness or conference travel.
-    \item \textbf{Laptop and mobile}: We want to engage in-class activities with you together. Please refrain from using laptops and mobile phones unless instructed.
+    \item \textbf{Laptop and mobile}: In the Tuesday lecture, please refrain from using laptops and mobile phones unless instructed. Bring a laptop to the Thursday work session.
     \item \textbf{Credit hours}: This course is a 3-credit course, which means that in addition to the scheduled lectures/discussions, students are expected to do at least 6.5 hours of course-related work each week during the semester. This includes things like: completing assigned readings, participating in lab sessions, studying for tests and examinations, preparing written assignments, completing internship or clinical placement requirements, and other tasks that must be completed to earn credit in the course.
     \item \textbf{Generative AI}: Students are encouraged to make use of technology, including generative AI tools, to contribute to their understanding of course materials. Students may use artificial intelligence tools, including generative AI, in this course as learning aids or to help produce assignments. However, students are ultimately accountable for the work they submit. Any content produced by an artificial intelligence tool must be cited appropriately (e.g., MLA: \url{https://style.mla.org/citing-generative-ai/}). Students may choose to use generative AI tools as they work through the assignments in this course. When an assignment includes a section for AI usage documentation, students must document what tool(s) were used, how they were used, and how the results from the AI were incorporated into the submitted work.
     \item \textbf{Data backup}: You have the responsibility of backing up all your data and code. Always back up your code and data. You should at least use Google Drive or Dropbox at the minimum. You can also use cloud services like Google Colaboratory. Ideally, learn version control systems and use \url{https://github.com}. Loss of data, code, or papers (e.g. due to malfunction of your laptop) is not an acceptable excuse for delayed or missing submission.
