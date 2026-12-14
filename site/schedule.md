@@ -6,7 +6,7 @@ title: Schedule
 
 # Schedule
 
-Tuesday is the lecture. Thursday is the work session. Most work sessions open with a 10-minute paper quiz on Tuesday's lecture. In milestone weeks, the last 20 minutes of the work session are live demos. Week 1 is not graded.
+Tuesday is the lecture; Thursday is the work session. Most work sessions start with a 10-minute paper quiz on Tuesday's lecture, and in milestone weeks the last 20 minutes are live demos. Week 1 is not graded.
 
 | Week | Dates | Lecture (Tuesday) | Work session (Thursday) | Milestone |
 |---|---|---|---|---|
@@ -27,19 +27,24 @@ Tuesday is the lecture. Thursday is the work session. Most work sessions open wi
 | 14 | Apr 27, 29 | Course review | Polish | |
 | 15 | May 4 | Final presentations, 10 minutes per team | | Final |
 
-The final report and the peer evaluation are due Monday, May 10.
+The final report and peer evaluation are due Monday, May 10.
 
-## What each milestone needs
+## Milestones
 
-| Milestone | What you show |
-|---|---|
-| MS1 | v1: an app that uses prompts only, and an evaluation set |
-| MS2 | v2: the model fine-tuned with SFT, and a table comparing v1 and v2 |
-| MS3 | A minimum working product |
-| MS4 | v4: the app with retrieval (RAG) added |
+* **MS1 (Week 4, Feb 11):** v1, an app that uses prompts only, and an evaluation set.
+* **MS2 (Week 7, Mar 4):** v2, the model fine-tuned with SFT, and a table comparing v1 and v2.
+* **MS3 (Week 9, Mar 25):** A minimum working product.
+* **MS4 (Week 12, Apr 15):** v4, the app with retrieval (RAG) added.
 
 See [Project](project.md) for how to submit and [Grading](grading.md) for how milestones are graded.
 
 ## Terms used above
 
-SFT (supervised fine-tuning) trains a model on input and answer pairs. LoRA and PEFT (parameter-efficient fine-tuning) train a small add-on instead of the whole model. Slurm is the job queue on the HPC cluster: you submit a script, and it runs when a GPU is free. Distillation uses a large model to write training data for a small one. Quantization stores the weights with fewer bits so the model takes less memory. The KV cache keeps past results inside the model so it does not redo them for each new word. RAG (retrieval-augmented generation) looks up documents and puts them in the prompt. GRPO is a reinforcement learning method that trains the model on rewards a program can check.
+* **SFT (supervised fine-tuning):** trains a model on input and answer pairs.
+* **LoRA and PEFT (parameter-efficient fine-tuning):** train a small add-on instead of the whole model.
+* **Slurm:** the job queue on the HPC cluster. You submit a script, and it runs when a GPU is free.
+* **Distillation:** uses a large model to write training data for a small one.
+* **Quantization:** stores the weights with fewer bits so the model takes less memory.
+* **KV cache:** keeps past results inside the model so it does not redo them for each new word.
+* **RAG (retrieval-augmented generation):** looks up documents and puts them in the prompt.
+* **GRPO:** a reinforcement learning method that trains the model on rewards a program can check.
