@@ -6,9 +6,9 @@ title: SSH keys
 
 # SSH keys
 
-SSH (Secure Shell) is the tool you use to connect to a remote machine like OpenHPC from your terminal. An SSH key lets you log in to the OpenHPC cluster without typing your password every time. It also works when you copy files back and forth with `rsync` or `scp` (command-line tools for transferring files between computers).
+SSH (Secure Shell) is the tool you use to connect to a remote machine like OpenHPC from your terminal. An SSH key lets you log in to the OpenHPC cluster without typing your password every time. It also works when you copy files back and forth with `rsync` or `scp` (command-line tools for transferring files between computers). 
 
-An SSH key is a pair of files that work like a padlock and a key. You put the public key on the cluster, and you keep the private key on your own computer. When the two match, SSH logs you in.
+An SSH key is a pair of files that work like a padlock and a key. You put the public key on the cluster, and you keep the private key on your own computer. When the two match, SSH logs you in. See [a video from Veritasium](https://youtu.be/aoag03mSuXQ?si=JwEEwyQfCu1yVhHS&t=727) on how SSH key authentication works.
 
 Never share your private key and never copy it to the cluster. When you create the key, set a passphrase (a short phrase that locks the key file) so that nobody can use it even if they get hold of the file.
 
